@@ -1,5 +1,9 @@
 # DepGuard
 
+[![CI](https://github.com/atharvalovekar/depguard/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvalovekar/depguard/actions/workflows/ci.yml)
+
+Python 3.11–3.13 · zero dependencies · GitHub Action
+
 Stops risky new dependencies at the pull request, before they are installed.
 
 AI coding assistants now write a large share of new code, and they sometimes
