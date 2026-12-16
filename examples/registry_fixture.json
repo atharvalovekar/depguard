@@ -1,0 +1,15 @@
+{
+  "_note": "ILLUSTRATIVE registry data for the offline demo and tests. Not real package records.",
+  "pypi": {
+    "requests": {"created": "2011-02-14", "releases": 150, "has_repo": true, "weekly_downloads": 100000000},
+    "pandas": {"created": "2009-12-25", "releases": 120, "has_repo": true, "weekly_downloads": 50000000},
+    "fastapi": {"created": "2018-12-08", "releases": 250, "has_repo": true, "weekly_downloads": 20000000},
+    "python-dotenv": {"created": "2014-09-17", "releases": 60, "has_repo": true, "weekly_downloads": 30000000},
+    "pandas-quickstats": {"created": "2026-12-10", "releases": 1, "has_repo": false, "weekly_downloads": 12}
+  },
+  "npm": {
+    "express": {"created": "2010-12-29", "releases": 280, "has_repo": true, "weekly_downloads": 30000000},
+    "zod": {"created": "2020-03-07", "releases": 600, "has_repo": true, "weekly_downloads": 20000000},
+    "expresss": {"created": "2026-12-12", "releases": 1, "has_repo": false, "install_scripts": ["postinstall"], "weekly_downloads": 40}
+  }
+}

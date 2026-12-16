@@ -1,0 +1,26 @@
+name: DepGuard
+description: Block risky new dependencies (made-up, look-alike, brand-new, install-script) in pull requests
+inputs:
+  base:
+    description: git ref to compare with (default is the PR's base branch)
+    default: ""
+  fail-on:
+    description: block, warn or never
+    default: block
+  allow:
+    description: comma-separated package names to skip
+    default: ""
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.12"}
+    - shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - shell: bash
+      env:
+        BASE: ${{ inputs.base || format('origin/{0}', github.base_ref) }}
+      run: |
+        git fetch --quiet --depth=1 origin "${BASE#origin/}" || true
+        depguard check --base "$BASE" --format github --fail-on "${{ inputs.fail-on }}" \
+          --allow "${{ inputs.allow }}" --summary-file "$GITHUB_STEP_SUMMARY"

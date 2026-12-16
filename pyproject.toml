@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depguard-pr"
+version = "0.1.0"
+description = "Stop risky new dependencies (made-up, look-alike, brand-new, install-script) in pull requests"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+depguard = "depguard.cli:main"
+
+[tool.setuptools]
+packages = ["depguard", "depguard.data"]
+
+[tool.setuptools.package-data]
+"depguard.data" = ["*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

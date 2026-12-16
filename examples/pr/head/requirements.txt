@@ -1,0 +1,7 @@
+requests>=2.31
+pandas==2.2.2
+fastapi
+python-dotenv
+reqeusts
+fastapi-jwt-guardian
+pandas-quickstats
