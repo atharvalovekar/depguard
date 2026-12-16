@@ -87,7 +87,10 @@ package.json:6  expresss (npm)
 No concerns: python-dotenv, zod
 ```
 
-The `live-smoke` CI job runs the same change against the real registries.
+The `live-smoke` CI job runs the same change against the real PyPI and npm
+registries. On Dec 16, 2026 it blocked all three new PyPI names (none of them
+exist) and warned on `expresss`, which does exist on npm as an old,
+single-release look-alike of `express`. `python-dotenv` and `zod` passed.
 
 ## How it works
 
