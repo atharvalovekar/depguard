@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "depguard-pr"
+name = "depguard"
 version = "0.1.0"
 description = "Stop risky new dependencies (made-up, look-alike, brand-new, install-script) in pull requests"
 readme = "README.md"
