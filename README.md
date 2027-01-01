@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: atharvalovekar/realdeps@v1.0.0
+      - uses: atharvalovekar/realdeps@v1.1.0
         with:
           fail-on: block        # or warn, never
           allow: ""             # comma-separated names you have reviewed
