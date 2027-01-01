@@ -22,3 +22,12 @@ jobs:
       - run: pip install .
       - working-directory: examples/pr/head
         run: depguard check requirements.txt package.json --base-dir ../base --fail-on never --summary-file "$GITHUB_STEP_SUMMARY"
+  action-selftest:
+    # runs the action itself, the way another repository would use it
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: ./
+        with:
+          fail-on: never

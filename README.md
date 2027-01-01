@@ -41,14 +41,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: atharvalovekar/depguard@main
+      - uses: atharvalovekar/depguard@v1
         with:
           fail-on: block        # or warn, never
           allow: ""             # comma-separated names you have reviewed
 ```
 
 Findings show as annotations on the changed lines, and a table goes into the
-job summary. The check fails when anything is blocked.
+job summary. The check fails when anything is blocked. On a `push` event the
+action compares with the commit before the push. This repository runs the
+action on itself in CI (`action-selftest`).
 
 ## On the command line
 

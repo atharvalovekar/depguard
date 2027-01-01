@@ -1,5 +1,9 @@
-name: DepGuard
-description: Block risky new dependencies (made-up, look-alike, brand-new, install-script) in pull requests
+name: DepGuard - block hallucinated packages
+description: Block made-up, look-alike, brand-new and install-script PyPI and npm dependencies before a pull request merges
+author: Atharva Lovekar
+branding:
+  icon: shield
+  color: red
 inputs:
   base:
     description: git ref to compare with (default is the PR's base branch)
@@ -19,7 +23,8 @@ runs:
       run: pip install --quiet "${{ github.action_path }}"
     - shell: bash
       env:
-        BASE: ${{ inputs.base || format('origin/{0}', github.base_ref) }}
+        # pull_request: the PR's base branch; push: the commit before the push
+        BASE: ${{ inputs.base || (github.base_ref && format('origin/{0}', github.base_ref)) || github.event.before }}
       run: |
         git fetch --quiet --depth=1 origin "${BASE#origin/}" || true
         depguard check --base "$BASE" --format github --fail-on "${{ inputs.fail-on }}" \
