@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from depguard.cli import main
+from realdeps.cli import main
 
 EX = Path(__file__).resolve().parents[1] / "examples"
 
@@ -21,7 +21,7 @@ def test_demo_pr_fails_with_blocking_issues(tmp_path, capsys):
     assert code == 1
     assert "reqeusts" in printed and "fastapi-jwt-guardian" in printed and "expresss" in printed
     assert "No concerns: python-dotenv, zod" in printed
-    assert md.startswith("### DepGuard: 3 packages blocked")
+    assert md.startswith("### RealDeps: 3 packages blocked")
 
 
 def test_fail_on_never_passes(tmp_path):
@@ -31,4 +31,4 @@ def test_fail_on_never_passes(tmp_path):
 
 def test_github_format_emits_annotations(tmp_path, capsys):
     run(tmp_path, "--format", "github")
-    assert "::error file=requirements.txt,line=5,title=depguard not-found: reqeusts::" in capsys.readouterr().out
+    assert "::error file=requirements.txt,line=5,title=realdeps not-found: reqeusts::" in capsys.readouterr().out

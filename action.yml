@@ -1,4 +1,4 @@
-name: DepGuard - block hallucinated packages
+name: RealDeps - block hallucinated packages
 description: Block made-up, look-alike, brand-new and install-script PyPI and npm dependencies before a pull request merges
 author: Atharva Lovekar
 branding:
@@ -27,5 +27,5 @@ runs:
         BASE: ${{ inputs.base || (github.base_ref && format('origin/{0}', github.base_ref)) || github.event.before }}
       run: |
         git fetch --quiet --depth=1 origin "${BASE#origin/}" || true
-        depguard check --base "$BASE" --format github --fail-on "${{ inputs.fail-on }}" \
+        realdeps check --base "$BASE" --format github --fail-on "${{ inputs.fail-on }}" \
           --allow "${{ inputs.allow }}" --summary-file "$GITHUB_STEP_SUMMARY"

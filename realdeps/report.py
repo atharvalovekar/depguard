@@ -17,8 +17,8 @@ def _group(findings: list[Finding]) -> dict[Dep, list[Finding]]:
 
 def text(deps: list[Dep], findings: list[Finding]) -> str:
     if not deps:
-        return "depguard: no new dependencies."
-    lines = [f"depguard: checked {len(deps)} new dependenc{'y' if len(deps) == 1 else 'ies'}."]
+        return "realdeps: no new dependencies."
+    lines = [f"realdeps: checked {len(deps)} new dependenc{'y' if len(deps) == 1 else 'ies'}."]
     flagged = _group(findings)
     for dep, fs in flagged.items():
         lines.append(f"\n{dep.file}:{dep.line}  {dep.raw} ({dep.ecosystem})")
@@ -31,9 +31,9 @@ def text(deps: list[Dep], findings: list[Finding]) -> str:
 
 def markdown(deps: list[Dep], findings: list[Finding]) -> str:
     if not deps:
-        return "### DepGuard\nNo new dependencies in this change."
+        return "### RealDeps\nNo new dependencies in this change."
     nb = len({f.dep for f in findings if f.level == BLOCK})
-    head = f"### DepGuard: {nb} package{'s' if nb != 1 else ''} blocked" if nb else "### DepGuard: nothing blocked"
+    head = f"### RealDeps: {nb} package{'s' if nb != 1 else ''} blocked" if nb else "### RealDeps: nothing blocked"
     rows = ["| Package | File | Level | Why |", "|---|---|---|---|"]
     for dep, fs in _group(findings).items():
         for f in fs:
@@ -46,5 +46,5 @@ def markdown(deps: list[Dep], findings: list[Finding]) -> str:
 
 def github(deps: list[Dep], findings: list[Finding]) -> str:
     kind = {BLOCK: "error", WARN: "warning", INFO: "notice"}
-    out = [f"::{kind[f.level]} file={f.dep.file},line={f.dep.line},title=depguard {f.code}: {f.dep.raw}::{f.message}" for f in findings]
+    out = [f"::{kind[f.level]} file={f.dep.file},line={f.dep.line},title=realdeps {f.code}: {f.dep.raw}::{f.message}" for f in findings]
     return "\n".join(out + [text(deps, findings)])

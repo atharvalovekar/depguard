@@ -8,7 +8,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
-UA = "depguard/0.1 (+https://github.com/atharvalovekar/depguard)"
+UA = "realdeps/0.1 (+https://github.com/atharvalovekar/realdeps)"
 
 
 @dataclass

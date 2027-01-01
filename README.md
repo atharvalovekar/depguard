@@ -1,6 +1,6 @@
-# DepGuard
+# RealDeps
 
-[![CI](https://github.com/atharvalovekar/depguard/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvalovekar/depguard/actions/workflows/ci.yml)
+[![CI](https://github.com/atharvalovekar/realdeps/actions/workflows/ci.yml/badge.svg)](https://github.com/atharvalovekar/realdeps/actions/workflows/ci.yml)
 
 Python 3.11–3.13 · zero dependencies · GitHub Action
 
@@ -16,7 +16,7 @@ package, and wait for someone to install it. This is often called
 *slopsquatting* or *typosquatting*.
 
 Lockfile scanners and CVE tools check packages that are already known to be bad.
-DepGuard checks the **new names a change adds** and asks simpler questions
+RealDeps checks the **new names a change adds** and asks simpler questions
 that catch an attack before anyone has reported it:
 
 | Check | Level |
@@ -34,14 +34,14 @@ Every finding says why in plain words, with the file and line.
 ## In a pull request
 
 ```yaml
-# .github/workflows/depguard.yml
+# .github/workflows/realdeps.yml
 on: pull_request
 jobs:
-  depguard:
+  realdeps:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: atharvalovekar/depguard@v1.0.0
+      - uses: atharvalovekar/realdeps@v1.0.0
         with:
           fail-on: block        # or warn, never
           allow: ""             # comma-separated names you have reviewed
@@ -56,9 +56,9 @@ action on itself in CI (`action-selftest`).
 
 ```bash
 pip install .
-depguard check --base origin/main          # new deps vs a git ref
-depguard check --all                       # every declared dependency
-depguard check requirements.txt --format md
+realdeps check --base origin/main          # new deps vs a git ref
+realdeps check --all                       # every declared dependency
+realdeps check requirements.txt --format md
 ```
 
 Reads `requirements*.txt`, `pyproject.toml` (PEP 621 and Poetry) and
@@ -73,7 +73,7 @@ the same result every time:
 
 ```bash
 cd examples/pr/head
-depguard check requirements.txt package.json --base-dir ../base \
+realdeps check requirements.txt package.json --base-dir ../base \
   --registry-fixture ../../registry_fixture.json --today 2026-12-16
 ```
 
@@ -101,12 +101,12 @@ single-release look-alike of `express`. `python-dotenv` and `zod` passed.
 ## How it works
 
 ```
-depguard/parse.py     manifests -> (ecosystem, normalised name, file, line)
-depguard/diff.py      which names are new compared with the base
-depguard/registry.py  PyPI JSON API, npm registry and download counts (cached)
-depguard/names.py     look-alike detection (Damerau-Levenshtein + rules)
-depguard/checks.py    findings and levels
-depguard/report.py    text, Markdown summary, GitHub annotations
+realdeps/parse.py     manifests -> (ecosystem, normalised name, file, line)
+realdeps/diff.py      which names are new compared with the base
+realdeps/registry.py  PyPI JSON API, npm registry and download counts (cached)
+realdeps/names.py     look-alike detection (Damerau-Levenshtein + rules)
+realdeps/checks.py    findings and levels
+realdeps/report.py    text, Markdown summary, GitHub annotations
 ```
 
 ## Limits

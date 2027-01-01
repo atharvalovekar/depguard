@@ -1,5 +1,5 @@
-from depguard.diff import added
-from depguard.parse import parse
+from realdeps.diff import added
+from realdeps.parse import parse
 
 REQ = """# app deps
 requests>=2.31  # http

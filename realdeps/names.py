@@ -11,7 +11,7 @@ AFFIXES = ["python-", "py-", "-python", "-py", "py", "node-", "-js", "js", "-nod
 
 @lru_cache(maxsize=None)
 def popular(ecosystem: str) -> tuple[str, ...]:
-    txt = resources.files("depguard.data").joinpath(f"popular_{ecosystem}.txt").read_text()
+    txt = resources.files("realdeps.data").joinpath(f"popular_{ecosystem}.txt").read_text()
     return tuple(l.strip().lower() for l in txt.splitlines() if l.strip() and not l.startswith("#"))
 
 

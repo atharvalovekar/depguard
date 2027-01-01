@@ -17,7 +17,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     with urllib.request.urlopen(URL, timeout=30) as r:
         rows = json.load(r)["rows"][: a.top]
-    out = Path(__file__).resolve().parents[1] / "depguard" / "data" / "popular_pypi.txt"
+    out = Path(__file__).resolve().parents[1] / "realdeps" / "data" / "popular_pypi.txt"
     out.write_text("# Top PyPI packages by downloads (hugovk/top-pypi-packages), refreshed by scripts/refresh_popular.py\n"
                    + "\n".join(r["project"] for r in rows) + "\n")
     print(f"wrote {len(rows)} names to {out}")

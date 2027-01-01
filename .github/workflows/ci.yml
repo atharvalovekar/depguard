@@ -21,7 +21,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install .
       - working-directory: examples/pr/head
-        run: depguard check requirements.txt package.json --base-dir ../base --fail-on never --summary-file "$GITHUB_STEP_SUMMARY"
+        run: realdeps check requirements.txt package.json --base-dir ../base --fail-on never --summary-file "$GITHUB_STEP_SUMMARY"
   action-selftest:
     # runs the action itself, the way another repository would use it
     runs-on: ubuntu-latest
@@ -37,6 +37,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - uses: atharvalovekar/depguard@v1.0.0
+      - uses: atharvalovekar/realdeps@v1.0.0
         with:
           fail-on: never

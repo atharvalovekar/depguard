@@ -1,4 +1,4 @@
-"""depguard check [paths...] [--base REF] [--all] [--format text|md|github] [--fail-on block|warn]"""
+"""realdeps check [paths...] [--base REF] [--all] [--format text|md|github] [--fail-on block|warn]"""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +14,7 @@ from .report import github, markdown, text
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="depguard", description="Stop risky new dependencies before they merge.")
+    ap = argparse.ArgumentParser(prog="realdeps", description="Stop risky new dependencies before they merge.")
     ap.add_argument("--version", action="version", version=__version__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", help="check dependencies added since --base (or all with --all)")

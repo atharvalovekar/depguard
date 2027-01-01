@@ -1,9 +1,9 @@
 from datetime import datetime, timezone
 
-from depguard.checks import BLOCK, INFO, WARN, Policy, check
-from depguard.names import distance, lookalike
-from depguard.parse import Dep
-from depguard.registry import PackageInfo
+from realdeps.checks import BLOCK, INFO, WARN, Policy, check
+from realdeps.names import distance, lookalike
+from realdeps.parse import Dep
+from realdeps.registry import PackageInfo
 
 NOW = datetime(2026, 12, 16, tzinfo=timezone.utc)
 OLD = datetime(2015, 1, 1, tzinfo=timezone.utc)
